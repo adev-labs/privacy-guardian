@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Privacy Guardian</title>
+  <link rel="stylesheet" href="../ui/base.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" id="logo" viewBox="0 0 128 128" aria-hidden="true">
+        <path class="shield" d="M64 8C82 18 100 22 112 22V58C112 88 92 108 64 120C36 108 16 88 16 58V22C28 22 46 18 64 8Z"/>
+        <path class="check" d="M42 64L58 80L88 48"/>
+      </svg>
+      <span>Privacy Guardian</span>
+    </div>
+    <button class="icon-button" id="pause" type="button" title="Pause protection everywhere" aria-label="Pause protection everywhere">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M12 3v8"/><path d="M6.3 6.6a8 8 0 1 0 11.4 0"/>
+      </svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="paused" id="paused" hidden>
+      <div>
+        <strong>Protection is paused</strong>
+        <span>Nothing is blocked on any site.</span>
+      </div>
+      <button class="button primary" id="resume" type="button">Resume</button>
+    </section>
+
+    <section class="card site" id="site" hidden>
+      <div class="site-head">
+        <div class="site-info">
+          <div class="site-host" id="host"></div>
+          <div class="site-status" id="site-status"></div>
+        </div>
+        <label class="switch large" title="Protection on this site">
+          <input type="checkbox" id="site-toggle" aria-label="Protection on this site">
+          <span></span>
+        </label>
+      </div>
+
+      <div class="turn-off" id="turn-off" hidden>
+        <div class="turn-off-title">Turn off protection on this site</div>
+        <button class="choice" type="button" data-duration="hour">
+          <span class="choice-name">For 1 hour</span>
+        </button>
+        <button class="choice" type="button" data-duration="session">
+          <span class="choice-name">Until the browser restarts</span>
+        </button>
+        <button class="choice" type="button" data-duration="always">
+          <span class="choice-name">Always</span>
+          <span class="choice-hint">Adds the site to Allowed sites</span>
+        </button>
+        <button class="button ghost turn-off-cancel" id="turn-off-cancel" type="button">Cancel</button>
+      </div>
+
+      <div class="site-note" id="site-note" hidden>
+        <span id="site-note-text"></span>
+        <button class="link-button" id="undo" type="button" hidden>Undo</button>
+      </div>
+
+      <div class="blocked" id="blocked" hidden>
+        <div class="blocked-count"><span id="count">0</span><span id="count-label">blocked on this page</span></div>
+        <ul class="sources" id="sources"></ul>
+        <details class="log" id="log" hidden>
+          <summary>Blocked requests</summary>
+          <div class="log-list" id="log-list"></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card unavailable" id="unavailable" hidden>
+      <strong>Nothing to protect here</strong>
+      <span>Privacy Guardian works on websites. Browser and extension pages are left alone.</span>
+    </section>
+
+    <section class="card features">
+      <label class="feature">
+        <span class="feature-text">
+          <span class="feature-name">Fingerprint shield</span>
+          <span class="feature-hint">Noise for canvas, WebGL and audio readouts</span>
+        </span>
+        <span class="switch"><input type="checkbox" id="fingerprint"><span></span></span>
+      </label>
+      <label class="feature">
+        <span class="feature-text">
+          <span class="feature-name">Link cleaning</span>
+          <span class="feature-hint">Removes utm_*, gclid, fbclid and similar</span>
+        </span>
+        <span class="switch"><input type="checkbox" id="linkCleaning"><span></span></span>
+      </label>
+      <div class="reload-hint" id="reload-hint" hidden>
+        <span>Reload the page to apply.</span>
+        <button class="button" id="reload" type="button">Reload</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <span id="lists-status"></span>
+    <button class="button ghost" id="settings" type="button">Settings</button>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

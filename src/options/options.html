@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Guardian settings</title>
+  <link rel="stylesheet" href="../ui/base.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header class="page-head">
+    <div class="page-head-inner">
+      <div class="brand">
+        <svg class="logo" id="logo" viewBox="0 0 128 128" aria-hidden="true">
+          <path class="shield" d="M64 8C82 18 100 22 112 22V58C112 88 92 108 64 120C36 108 16 88 16 58V22C28 22 46 18 64 8Z"/>
+          <path class="check" d="M42 64L58 80L88 48"/>
+        </svg>
+        <span>Privacy Guardian</span>
+        <span class="version" id="version"></span>
+      </div>
+      <label class="pause-control">
+        <span id="pause-label">Protection on</span>
+        <span class="switch"><input type="checkbox" id="protection-on"><span></span></span>
+      </label>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="side" aria-label="Sections">
+      <a href="#protection">Protection</a>
+      <a href="#lists">Filter lists</a>
+      <a href="#allowlist">Allowed sites</a>
+      <a href="#filters">Your filters</a>
+      <a href="#backup">Backup</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <main>
+      <div class="banner warn" id="paused-banner" hidden>
+        Protection is paused on every site. Turn it back on with the switch at the top.
+      </div>
+
+      <section id="protection">
+        <h2>Protection</h2>
+        <div class="panel" id="features"></div>
+      </section>
+
+      <section id="lists">
+        <div class="section-head">
+          <h2>Filter lists</h2>
+          <button class="button" id="update-lists" type="button">Update now</button>
+        </div>
+        <p class="lead">Lists are downloaded from their maintainers and converted into Chrome's built-in blocking rules. Pages are never read or modified to block a request.</p>
+        <div class="meter" id="meter">
+          <div class="meter-bar"><span id="meter-fill"></span></div>
+          <div class="meter-text" id="meter-text"></div>
+        </div>
+        <div class="panel" id="list-panel"></div>
+      </section>
+
+      <section id="allowlist">
+        <h2>Allowed sites</h2>
+        <p class="lead">Nothing is blocked or changed on these sites and their subdomains. Switching a site off "Always" in the toolbar popup adds it here.</p>
+        <div class="paused-sites" id="paused-sites" hidden>
+          <h3>Turned off for now</h3>
+          <div class="panel" id="paused-list"></div>
+          <h3>Always allowed</h3>
+        </div>
+        <form class="add-site" id="add-site">
+          <input type="text" id="site-input" placeholder="example.com" autocomplete="off" spellcheck="false" aria-label="Site to allow">
+          <button class="button primary" type="submit">Add site</button>
+        </form>
+        <p class="field-error" id="site-error" hidden></p>
+        <div class="panel" id="site-list"></div>
+      </section>
+
+      <section id="filters">
+        <h2>Your filters</h2>
+        <p class="lead">One filter per line in Adblock Plus / uBlock Origin syntax. Your filters take precedence over the lists.</p>
+        <div class="examples">
+          <code>tracker.example.com</code><span>block a domain everywhere</span>
+          <code>||cdn.example.net/ads/*$script</code><span>block scripts under a path</span>
+          <code>@@||example.org^$domain=shop.test</code><span>allow a request on one site</span>
+          <code>! comment</code><span>ignored</span>
+        </div>
+        <textarea id="custom-filters" spellcheck="false" rows="10" aria-label="Your filters"></textarea>
+        <div class="filters-foot">
+          <span id="filters-result"></span>
+          <button class="button primary" id="save-filters" type="button" disabled>Save filters</button>
+        </div>
+        <ul class="issues" id="filters-issues"></ul>
+      </section>
+
+      <section id="backup">
+        <h2>Backup</h2>
+        <p class="lead">Settings, allowed sites and your filters in a JSON file. Downloaded lists are fetched again after import.</p>
+        <div class="row-buttons">
+          <button class="button" id="export" type="button">Export settings</button>
+          <button class="button" id="import" type="button">Import settings…</button>
+          <input type="file" id="import-file" accept="application/json,.json" hidden>
+        </div>
+        <p class="field-error" id="import-error" hidden></p>
+      </section>
+
+      <section id="about">
+        <h2>About</h2>
+        <div class="panel prose">
+          <p>Privacy Guardian blocks trackers with Chrome's declarativeNetRequest engine: requests are matched by the browser itself. To list blocked requests in the popup, the extension observes requests that fail as blocked; that list stays on your device and is cleared when the browser closes. Nothing is ever sent anywhere.</p>
+          <p>Filter lists belong to their maintainers and are published under their own licenses. <a href="https://github.com/adev-labs/privacy-guardian" target="_blank" rel="noopener">Source code</a> is MIT licensed.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

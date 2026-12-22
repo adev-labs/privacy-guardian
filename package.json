@@ -1,0 +1,26 @@
+{
+  "name": "privacy-guardian",
+  "version": "1.0.0",
+  "description": "Chrome extension that blocks trackers with open filter lists, cleans links and adds noise to browser fingerprints.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "test": "node --test \"test/unit/*.test.mjs\"",
+    "test:e2e": "node --test --test-concurrency=1 \"test/e2e/*.test.mjs\"",
+    "build:rules": "node scripts/build-rules.mjs",
+    "build:icons": "node scripts/make-icons.mjs",
+    "package": "node scripts/package.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.1",
+    "playwright": "^1.66.1"
+  }
+}
